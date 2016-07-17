@@ -2,6 +2,9 @@
 
 PySpatialOpt is an open-source spatial optimization library. It has bindings for [arcpy](http://desktop.arcgis.com/en/arcmap/10.3/analyze/arcpy/what-is-arcpy-.htm) and [pyqgis](http://docs.qgis.org/testing/en/docs/pyqgis_developer_cookbook/). PySpatialOpt uses [PuLP](http://www.coin-or.org/PuLP/) to build and solve the optimization models. PuLP supports several solvers so these spatial optimization models can easily be solved with the optimizer of your choice.
 
+## Coverage Configurations
+PySpatialOpt uses dictionary/json to store the relationships between facilities and demand units. Details can be found in [[Generating the coverage configurations]].
+
 ## Models
 
 Currently the main focus is on coverage modeling though other optimization models may be added over time. See [[choosing the right model]] for information about each model. The following models are supported:
