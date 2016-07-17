@@ -30,7 +30,7 @@ Currently the main focus is on coverage modeling though other optimization model
 6. Solve the model using whatever tools are supported py PuLP (Gurobi, GLPK...)
 7. Do something with the results (Map them, get stats...)
 
-Several examples have been [provided](examples) which show the basic usage. It is very easy to integrate this into larger workflows. For example, you can automate the creation/exportation of maps showing the output configuration. In addition, you could tie this into a larger script that preprocess the features. 
+Several examples have been [provided](https://github.com/apulverizer/pyspatialopt/tree/master/examples) which show the basic usage. It is very easy to integrate this into larger workflows. For example, you can automate the creation/exportation of maps showing the output configuration. In addition, you could tie this into a larger script that preprocess the features. 
  
 
 
