@@ -46,7 +46,8 @@ In binary coverage, a demand point or polygon is only considered to be covered i
 In partial coverage, a demand polygon can be considered partially covered if any part of it is intersected by a facility service area. The area that is intersected is areal interpolated (using the demand variable) to estimate the amount of coverage provided. To generate the partial coverage configuration, each facility and each demand unit are iterated over and checked to see if they intersect. If they do intersect then the facility is added to the coverage configuration for that demand unit and given a value equal to the areal interpolated demand. If the two polygons do not intersect, the facility is not added to the configuration for the demand unit.
 
 The differrence between binary and partial coverage is illustrated in the image below. The green polygons represent demand areas, the yellow dots represent facilities, and the dashed yellow circles represent the service areas. As you can see, if binary coverage (centorid) is used, only D1 and D3 would be considered covered. If binary coveage (polygon) is used, only D3 would be covered. Finally if partial/complemetary coverage is used, about 80% of D1 would be covered, 50% of D2 would be covered, and 100% of D3 would be covered. 
-![alt binary vs partial coverage](img/binary_vs_complementary.jpg "Coverage Comparision")
+
+[[img/binary_vs_complementary.JPG]]
 
 
 ####Serviceable Demand
