@@ -1,0 +1,48 @@
+##Generating the coverage configurations
+
+PySpatialOpt relies on the arcpy and pyqgis geometry engines to build the coverage dictionaries which are used by the various models. There are two types of coverages: binary (0 or 1) and partial (continuous). 
+
+####The coverage configuration structure
+PySpatialOpt uses a dictionary/json structure to store the relationships between facilities and demand units. The outline is shown below
+
+```
+{
+  "facilities" : [
+    <facility-id 1>,
+    <facility-id 2>
+  ],
+  "demand": {
+     <demand-id 1>: {
+       "demand" : <demand at demand-id 1>,
+       "serviceableDemand": <serviceableDemand at demand-id 1>,
+       "coverage": {
+         <facility-id 1> : <coverage provided by facility-id 1>,
+         <facility-id 2> : <coverage provided by facility-id 2>
+       }
+    },
+    <demand-id 2>: {
+       "demand" : <demand at demand-id 2>,
+       "serviceableDemand": <serviceableDemand at demand-id 2>,
+       "coverage": {
+         <facility-id 1> : <coverage provided by facility-id 1>,
+         <facility-id 2> : <coverage provided by facility-id 2>
+       }
+    }
+  },
+  "type" :{
+    "mode": "coverage",
+    "type": "binary/partial"
+  },
+  "version": <version>
+}
+```
+
+####Binary Coverage
+
+In binary coverage, a demand point or polygon is only considered to be covered if it is completely covered by a facility service area. To generate the binary coverage configuration, each facility service area and each demand unit are iterated over and checked to see if the facility covers the demand unit or not. If it does, then that facility is given a "1" in the configuration for that demand unit. If it doesn't cover it then that facility is not added to the configuration for that demand unit.
+
+####Partial Coverage
+In partial coverage, a demand polygon can be considered partially covered if any part of it is intersected by a facility service area. The area that is intersected is areal interpolated (using the demand variable) to estimate the amount of coverage provided. To generate the partial coverage configuration, each facility and each demand unit are iterated over and checked to see if they intersect. If they do intersect then the facility is added to the coverage configuration for that demand unit and given a value equal to the areal interpolated demand. If the two polygons do not intersect, the facility is not added to the configuration for the demand unit.
+
+####Serviceable Demand
+Serviceable demand is the amount of demand that can actually be reached, if every facility was used. This is included in the library for cases when it may be impossible to cover all of the demand but you still want to cover as much as physically possible. If you are combining two coverages and wish to use the serviceable demand, you will need to update the serviceable demand after merging the two coverages.
