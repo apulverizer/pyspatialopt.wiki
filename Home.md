@@ -22,6 +22,12 @@ Currently the main focus is on coverage modeling though other optimization model
     * Hogan, Kathleen, and Charles Revelle. 1986. Concepts and Applications of Backup Coverage. Management Science 32 (11):1434-1444.
  * Location Set Covering Problem (LSCP)
     * Toregas, Constantine, et al. "The location of emergency service facilities." Operations Research 19.6 (1971): 1363-1373.
+ * Backup Coverage Location Problem (BCLPCC)
+    * Pulver, Aaron and Ran Wei. Presentation given at AAG 2016. San Fransico, CA.
+    * Paper in review
+ * Trauma Resource Allocation Model for Ambulances and Hospitals (TRAUMAH)
+    * Branas, C. C., MacKenzie, E. J., & ReVelle, C. S. (2000). A trauma resource allocation model for ambulances and hospitals. Health Services Research, 35(2), 489.
+ 
 
 ## Basic Workflow
 

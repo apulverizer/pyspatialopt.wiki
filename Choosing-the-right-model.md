@@ -93,3 +93,26 @@ This model is based on the Threshold Coverage Problem with the difference being 
 
 **This model only supports partial coverage configuration**
 
+----
+
+##Trauma Resource Allocation Model for Ambulances and Hospitals (TRAUMAH)
+
+Branas, C. C., MacKenzie, E. J., & ReVelle, C. S. (2000). A trauma resource allocation model for ambulances and hospitals. Health Services Research, 35(2), 489.
+
+This model is a specific model designed to allocate air depots (helicopter launch pads) and trauma centers in order to maximize the total number of people covered. People (points) can be responded to by either a ground ambulance or by a helicopter which flies from the depot, to the incident, then to hospital. In order for a demand point to be covered it must be within a certain drive time of at least one trauma center or it must be within a certain fly time of an air depot and trauma center pair.
+
+**Use this model when:**
+  * You are locating Air Depots and Trauma Centers
+  * You do not need to cover 100% of the demand
+  * Your demand units are polygons
+
+----
+
+##Backup Coverage Location Problem with Complementary Coverage
+
+This model is a hybrid of the BCLP and MCLP-CC. It combines partial coverage and backup coverage to provide a model that results in more accurate coverage when dealing with polygon demand. For example, suppose we want to cover 90% of the population within 5 minutes and have significant backup coverage. We can apploy the BCLPCC using census tracts, fire stations, and a chosen backup weight (say 20%). Results will have many more overlapping areas than the MCLP-CC model.
+
+**Use this model when:**
+  * You have a pre-determined number of facilities
+  * You need significant backup coverage
+  * Your demand units are polygons
