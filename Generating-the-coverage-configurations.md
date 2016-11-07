@@ -3,17 +3,22 @@
 PySpatialOpt relies on the arcpy and pyqgis geometry engines to build the coverage dictionaries which are used by the various models. There are two types of coverages: binary (0 or 1) and partial (continuous). 
 
 ####The coverage configuration structure
-PySpatialOpt uses a dictionary/json structure to store the relationships between facilities and demand units. The outline is shown below
+PySpatialOpt uses a dictionary/json structure to store the relationships between facilities and demand units. Examples can be seen [here](https://github.com/apulverizer/pyspatialopt/tree/master/tests/valid_coverages). The structure is shown below:
 
 ```
 {
-  "facilities" : [
-    <facility-id 1>,
-    <facility-id 2>
-  ],
+  "totalDemand": <total demand>,
+  "totalServiceableDemand": <total serviceable demand>,
+  "facilities": {
+    <facility-type>: [
+      <facility-id 1>,
+      <facility-id 2>
+    ]
+  },
   "demand": {
      <demand-id 1>: {
-       "demand" : <demand at demand-id 1>,
+       "demand": <demand at demand-id 1>,
+       "area":<area of demand-id 1>,
        "serviceableDemand": <serviceableDemand at demand-id 1>,
        "coverage": {
          <facility-id 1> : <coverage provided by facility-id 1>,
@@ -45,8 +50,9 @@ In binary coverage, a demand point or polygon is only considered to be covered i
 ####Partial Coverage
 In partial coverage, a demand polygon can be considered partially covered if any part of it is intersected by a facility service area. The area that is intersected is areal interpolated (using the demand variable) to estimate the amount of coverage provided. To generate the partial coverage configuration, each facility and each demand unit are iterated over and checked to see if they intersect. If they do intersect then the facility is added to the coverage configuration for that demand unit and given a value equal to the areal interpolated demand. If the two polygons do not intersect, the facility is not added to the configuration for the demand unit.
 
-The differrence between binary and partial coverage is illustrated in the image below. The green polygons represent demand areas, the yellow dots represent facilities, and the dashed yellow circles represent the service areas. As you can see, if binary coverage (centorid) is used, only D1 and D3 would be considered covered. If binary coveage (polygon) is used, only D3 would be covered. Finally if partial/complemetary coverage is used, about 80% of D1 would be covered, 50% of D2 would be covered, and 100% of D3 would be covered. 
-![alt binary vs partial coverage](img/binary_vs_complementary.jpg "Coverage Comparision")
+The difference between binary and partial coverage is illustrated in the image below. The green polygons represent demand areas, the yellow dots represent facilities, and the dashed yellow circles represent the service areas. As you can see, if binary coverage (centroid) is used, only D1 and D3 would be considered covered. If binary coverage (polygon) is used, only D3 would be covered. Finally if partial/complementary coverage is used, about 80% of D1 would be covered, 50% of D2 would be covered, and 100% of D3 would be covered. 
+
+[[img/binary_vs_complementary.JPG]]
 
 ####Traumah Coverage
 In the traumah coverage schemea, air depots and trauma centers must be placed as pairs. It is basically the binary coverage with a slight enhancement. A demand unit is covered by either a TraumaCenter if it is within a certain drive time of the trauma center or an ADTCPair (Air Depot, Trauma Center Pair) if a helicopter can depart the air depot, fly to the incident, and then fly to the trauma center in set amount of time. This scheme differs from the partial and binary coverage scheme in that it uses a different key value pairing to store the id of the Trauma Center or Air Depot rather than the amount of coverge provided.
