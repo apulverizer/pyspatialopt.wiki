@@ -1,4 +1,4 @@
-##Using PyQGIS with PyCharm!
+## Using PyQGIS with PyCharm!
 
 To use PyQGIS with [PyCharm](https://www.jetbrains.com/pycharm/) you need to do several things:
 
