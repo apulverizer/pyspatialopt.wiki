@@ -4,7 +4,7 @@ This section of the wiki briefly explains what each model does and what it could
 
 ----
 
-##Backup Coverage Location Problem (BCLP)
+#### Backup Coverage Location Problem (BCLP)
 
 Hogan, Kathleen, and Charles Revelle. 1986. Concepts and Applications of Backup Coverage. Management Science 32 (11):1434-1444
 
@@ -18,7 +18,7 @@ This model aims to cover every demand unit at least once, while trying to increa
 
 ----
 
-##Location Set Covering Problem (LSCP)
+#### Location Set Covering Problem (LSCP)
 
 Toregas, Constantine, et al. "The location of emergency service facilities." Operations Research 19.6 (1971): 1363-1373.
 
@@ -32,7 +32,7 @@ This is one of the earliest spatial optimization models. It aims to minimize the
 
 ----
 
-####Maximum Coverage Location Model (MCLP)
+#### Maximum Coverage Location Model (MCLP)
 
 Church, Richard, and Charles R. Velle. "The maximal covering location problem." Papers in regional science 32.1 (1974): 101-118.
 
@@ -47,7 +47,7 @@ This model is designed to maximize the total amount of demand serviced using a p
 
 ----
 
-##Maximum Coverage Location Problem with Complementary Coverage (MCLPCC)
+#### Maximum Coverage Location Problem with Complementary Coverage (MCLPCC)
 
 Tong, D. (2012). Regional coverage maximization: a new model to account implicitly for complementary coverage. Geographical Analysis, 44(1), 1-14.
 
@@ -63,7 +63,7 @@ This model is designed to maximize the total amount of demand serviced using a p
 
 ----
 
-##Threshold Coverage Problem
+#### Threshold Coverage Problem
 
 Church, Richard, and Alan Murray. 2009. Coverage. In Business Site Selection, Location Analysis, and GIS. Hoboken, New Jersey: Wiley.
 
@@ -78,7 +78,7 @@ This model is designed to site the minimum number of facilities that still meet 
 
 ----
 
-##Threshold Coverage Problem with Complementary Coverage
+#### Threshold Coverage Problem with Complementary Coverage
 
 Church, Richard, and Alan Murray. 2009. Coverage. In Business Site Selection, Location Analysis, and GIS. Hoboken, New Jersey: Wiley.
 
@@ -95,7 +95,7 @@ This model is based on the Threshold Coverage Problem with the difference being 
 
 ----
 
-##Trauma Resource Allocation Model for Ambulances and Hospitals (TRAUMAH)
+#### Trauma Resource Allocation Model for Ambulances and Hospitals (TRAUMAH)
 
 Branas, C. C., MacKenzie, E. J., & ReVelle, C. S. (2000). A trauma resource allocation model for ambulances and hospitals. Health Services Research, 35(2), 489.
 
@@ -108,7 +108,7 @@ This model is a specific model designed to allocate air depots (helicopter launc
 
 ----
 
-##Backup Coverage Location Problem with Complementary Coverage
+#### Backup Coverage Location Problem with Complementary Coverage
 
 This model is a hybrid of the BCLP and MCLP-CC. It combines partial coverage and backup coverage to provide a model that results in more accurate coverage when dealing with polygon demand. For example, suppose we want to cover 90% of the population within 5 minutes and have significant backup coverage. We can apploy the BCLPCC using census tracts, fire stations, and a chosen backup weight (say 20%). Results will have many more overlapping areas than the MCLP-CC model.
 
