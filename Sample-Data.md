@@ -1,4 +1,4 @@
-##Sample Data
+## Sample Data
 
 6 Shapefiles have been [provided](https://github.com/apulverizer/pyspatialopt/tree/master/sample_data) that can used for both the examples and the tests. All 6 are based in the greater Salt Lake City area and use NAD 83 UTM Zone 12 N for the coordinate system.
  
